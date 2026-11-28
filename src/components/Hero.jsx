@@ -150,7 +150,7 @@ export function Hero({ onScrollDown }) {
       aria-label="Introduction"
     >
 
-      {/* ── Background typographic collage ──────────────────────────────── */}
+      {/* ── Background typographic collage ──────────────────────────────────────── */}
       <div
         className="absolute inset-0 flex flex-col justify-around pointer-events-none select-none"
         aria-hidden="true"
@@ -173,7 +173,7 @@ export function Hero({ onScrollDown }) {
         ))}
       </div>
 
-      {/* ── Foreground content ──────────────────────────────────────────── */}
+      {/* ── Foreground content ────────────────────────────────────────────── */}
       <div className="relative z-10 px-6 md:px-16 pt-20 md:pt-24 pb-16 max-w-[1400px] mx-auto w-full flex flex-col items-center text-center">
 
         {/* ── Main heading ─────────────────────────────────────────────── */}
@@ -192,16 +192,16 @@ export function Hero({ onScrollDown }) {
           </h1>
         </div>
 
-        {/* ── Subtext ──────────────────────────────────────────────────── */}
+        {/* ── Subtext ────────────────────────────────────────────────── */}
         <p
           ref={subRef}
           className="mt-10 text-lg md:text-xl font-medium text-[#6B6B6B] max-w-[48ch] leading-relaxed"
         >
           First-year CSE (Cyber Security) student at SNU Chennai.
-          One person, many modes. (STILL IN DEVELOPMENT PHASE! Many issues are there, don't mind them:)
+          One person, many modes.
         </p>
 
-        {/* ── CTAs ─────────────────────────────────────────────────────── */}
+        {/* ── CTAs ────────────────────────────────────────────────────── */}
         <div ref={ctaRef} className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={onScrollDown}
@@ -228,7 +228,7 @@ export function Hero({ onScrollDown }) {
         </div>
       </div>
 
-      {/* ── Bottom metadata ───────────────────────────────────────────── */}
+      {/* ── Bottom metadata ─────────────────────────────────────────── */}
       <div className="absolute bottom-8 left-6 md:left-16 z-10 flex items-center gap-3 text-xs font-mono text-[#9B9B9B]">
         <span>B.Tech CSE</span>
         <span aria-hidden>-</span>
