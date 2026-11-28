@@ -28,11 +28,16 @@
   --color-line:    #D4D3CE;           /* dividers                        */
 }
 
-/* ── Base ── */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ── Base ──
+   FIX (BUG-001): this reset must live inside @layer base. Tailwind v4 puts its
+   utilities in @layer utilities, and unlayered rules beat layered ones, so the
+   old unlayered reset silently disabled every p-*, m-*, px-*, mt-*, space-* class. */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {
@@ -105,4 +110,3 @@ body {
 .animate-fade-in {
   animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-
