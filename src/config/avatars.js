@@ -8,9 +8,12 @@
  *  - Musician: Near-Black  (#1A1A1A) — stage darkness, white text
  *  - Designer: Hot Fuchsia (#FF1F6E) on near-white — creative, loud
  *
- * `bg`    = slide background color
- * `ink`   = text color on that background (for contrast)
- * `accent`= used for the nav indicator and tag highlights
+ * `bg`       = slide background color
+ * `ink`      = text color on that background (for contrast)
+ * `accent`   = used for accents drawn ON the slide (e.g. progress dots)
+ * `navColor` = used by the Nav (underline, mobile pills). The Nav sits on an
+ *              off-white bar, so this must contrast with #F4F3EE — `accent`
+ *              does not for Athlete/Musician/Designer (off-white) or Hacker (lime).
  */
 export const AVATARS = [
   {
@@ -22,6 +25,7 @@ export const AVATARS = [
     bg: "#111111",
     ink: "#C8FF00",
     accent: "#C8FF00",
+    navColor: "#111111",
     proofs: [
       "Smart India Hackathon 2026 - Round 2 qualifier (freshman year)",
       "SNUC Internal Hackathon 2026",
@@ -39,6 +43,7 @@ export const AVATARS = [
     bg: "#FF3300",
     ink: "#F4F3EE",
     accent: "#FF3300",
+    navColor: "#FF3300",
     proofs: [
       "Assistant Sports Secretary, SNU Chennai student council",
       "AVMUN'25 AIPPM - second-highest commendation, represented M.K. Stalin",
@@ -56,6 +61,7 @@ export const AVATARS = [
     bg: "#003CFF",
     ink: "#F4F3EE",
     accent: "#F4F3EE",
+    navColor: "#003CFF",
     proofs: [
       "Multiple school trophies in football",
       "Multiple school trophies in badminton",
@@ -73,6 +79,7 @@ export const AVATARS = [
     bg: "#1A1A1A",
     ink: "#F4F3EE",
     accent: "#F4F3EE",
+    navColor: "#1A1A1A",
     proofs: [
       "Asia Book of Records - largest electronic keyboard ensemble, 1 May 2023",
       "School dramas and cultural event performances",
@@ -89,6 +96,7 @@ export const AVATARS = [
     bg: "#FF1F6E",
     ink: "#F4F3EE",
     accent: "#F4F3EE",
+    navColor: "#FF1F6E",
     proofs: [
       "Web/app concepts built around GSAP animation and interactive UI",
       "Hackathon team branding and logos (404 Decoders, SIH 2026)",

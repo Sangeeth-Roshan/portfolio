@@ -2,7 +2,7 @@
  * Nav.jsx
  * Fixed top navigation.
  * - Logo left, avatar tabs center, links right.
- * - The active tab's color matches the current slide's accent.
+ * - The active tab's color matches the current slide's nav color.
  * - Sliding underline moves between tabs on scroll.
  * - Mobile: horizontal scroll pill strip under the main bar.
  */
@@ -22,10 +22,10 @@ export function Nav({ activeId, onSelect }) {
     const avatar = AVATARS.find((a) => a.id === activeId);
     indicator.style.left            = `${tab.offsetLeft}px`;
     indicator.style.width           = `${tab.offsetWidth}px`;
-    indicator.style.backgroundColor = avatar?.accent ?? "#111";
+    // navColor (not accent): accent is off-white for 3 avatars, which is
+    // invisible against the off-white nav bar.
+    indicator.style.backgroundColor = avatar?.navColor ?? "#111";
   }, [activeId]);
-
-  const activeAvatar = AVATARS.find((a) => a.id === activeId) ?? AVATARS[0];
 
   return (
     <header
@@ -110,9 +110,9 @@ export function Nav({ activeId, onSelect }) {
                 onClick={() => onSelect(avatar.id)}
                 className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition-all duration-200"
                 style={{
-                  borderColor:     isActive ? avatar.accent : "transparent",
-                  color:           isActive ? avatar.accent : "#6B6B6B",
-                  backgroundColor: isActive ? `${avatar.accent}18` : "transparent",
+                  borderColor:     isActive ? avatar.navColor : "transparent",
+                  color:           isActive ? avatar.navColor : "#6B6B6B",
+                  backgroundColor: isActive ? `${avatar.navColor}18` : "transparent",
                 }}
               >
                 {avatar.navLabel}
