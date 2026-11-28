@@ -35,16 +35,19 @@ export function AvatarHorizontal({ onActiveChange }) {
     if (!wrap || !track) return;
 
     const ctx = gsap.context(() => {
-      // Total horizontal travel: move track left by (slides-1) full widths
-      const distance = track.scrollWidth - window.innerWidth;
+      // Total horizontal travel: move track left by (slides-1) full widths.
+      // FIX: measured lazily (function-based values below) so that resize /
+      // rotate re-measures it. invalidateOnRefresh only re-runs function values;
+      // a distance computed once up-front went stale on resize.
+      const getDistance = () => track.scrollWidth - window.innerWidth;
 
-      const st = gsap.to(track, {
-        x: -distance,
+      gsap.to(track, {
+        x: () => -getDistance(),
         ease: "none",
         scrollTrigger: {
           trigger: wrap,
-          start: "top top",           // pin when section top hits viewport top
-          end: () => `+=${distance}`, // vertical scroll length = horizontal travel
+          start: "top top",                 // pin when section top hits viewport top
+          end: () => `+=${getDistance()}`,   // vertical scroll length = horizontal travel
           pin: true,
           scrub: 1,
           invalidateOnRefresh: true,
@@ -63,7 +66,7 @@ export function AvatarHorizontal({ onActiveChange }) {
     return () => ctx.revert();
   }, [prefersReduced, onActiveChange]);
 
-  // ── Fallback: no pan, just vertical stack ─────────────────────────────
+  // ── Fallback: no pan, just vertical stack ──────────────────────────────────────
   if (prefersReduced) {
     return (
       <section id="avatars" aria-label="Avatar sections">
