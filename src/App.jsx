@@ -4,6 +4,7 @@
  * Manages active-avatar state and wires Nav <-> AvatarHorizontal.
  */
 import { useState, useCallback } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Nav }               from "./components/Nav";
 import { Hero }              from "./components/Hero";
 import { AvatarHorizontal } from "./components/AvatarHorizontal";
@@ -21,21 +22,28 @@ function App() {
     setActiveAvatarId(id);
   }, []);
 
-  // Fired when user clicks a Nav tab — jumps to the avatars section
-  // (GSAP ScrollTrigger will then drive horizontal position from scroll)
+  // Fired when user clicks a Nav tab — jumps to that avatar's slide.
+  // FIX (BUG-002): the avatars section sits inside GSAP's pin-spacer, so
+  // `offsetTop` returns ~0 and the scroll target was off by one hero height.
+  // Ask ScrollTrigger for the real start/end scroll positions instead.
   const handleNavSelect = useCallback((id) => {
     setActiveAvatarId(id);
     const avatarSection = document.getElementById("avatars");
     if (!avatarSection) return;
 
-    // Calculate the scroll position that corresponds to this avatar's slide
+    const st = ScrollTrigger.getAll().find((t) => t.trigger === avatarSection);
+
+    // Reduced-motion fallback: no pin, slides are stacked vertically.
+    if (!st) {
+      document
+        .querySelector(`[data-avatar="${id}"]`)
+        ?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     const idx      = AVATARS.findIndex((a) => a.id === id);
     const progress = idx / (AVATARS.length - 1);
-    // The GSAP pin adds extra scroll height equal to the horizontal distance.
-    // We approximate: scroll to the start of the pin zone + fraction of scroll distance.
-    const scrollStart  = avatarSection.offsetTop;
-    const scrollLength = (AVATARS.length - 1) * window.innerWidth;
-    const target       = scrollStart + progress * scrollLength;
+    const target   = st.start + progress * (st.end - st.start);
     window.scrollTo({ top: target, behavior: "smooth" });
   }, []);
 
